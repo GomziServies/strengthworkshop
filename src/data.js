@@ -33,29 +33,29 @@ export const WORKSHOP = {
 };
 
 export const FOUNDER = {
-  name: 'DT. Chirag Pandey',
-  role: 'B.Sc. Food & Nutrition | Master Trainer | Leading Faculty - FGIIT Academy',
+  name: 'Dt. Chirag Pandey',
+  role: 'Strength & Conditioning Coach | Powerlifting & Olympic Lifting Faculty | B.Sc. Food & Nutrition, FGIIT Academy',
   photo: './coach-portrait.webp',
-  photoAlt: 'DT. Chirag Pandey wearing a light grey blazer, with arms crossed',
+  photoAlt: 'Dt. Chirag Pandey wearing a light grey blazer, with arms crossed',
   photoPos: '50% 50%', // which part of the photo stays in frame
-  quote: '', // TODO
+  quote: '', // TODO: add coach quote on lifting mechanics
   leadTrainer: '', // TODO
-  stats: [],
+  stats: [], // TODO: add verified lifting stats, e.g. [{ value: '8+ yrs', label: 'Strength coaching' }]
 };
 
-export const TESTIMONIALS = [];
+export const TESTIMONIALS = []; // TODO: add 2-3 verified attendee reviews: { quote, name, role }
 
 // Competition photos: { src, alt, caption, width, height }.
 export const COMPETITION_PHOTOS = [
   {
-    src: './competition/squat-platform.png',
+    src: './competition/squat-platform.webp',
     alt: 'A powerlifter preparing for a squat on the competition platform with a spotter nearby',
     caption: 'Focus on the platform',
     width: 1536,
     height: 1024,
   },
   {
-    src: './competition/squat-attempt.png',
+    src: './competition/squat-attempt.webp',
     fit: 'cover',
     alt: 'A powerlifter performing a barbell squat at the championship with a spotter behind her',
     caption: 'Strength in every rep',
@@ -63,14 +63,14 @@ export const COMPETITION_PHOTOS = [
     height: 1086,
   },
   {
-    src: './competition/champions-trophies.png',
+    src: './competition/champions-trophies.webp',
     alt: 'Women powerlifters holding trophies and certificates at the Gujarat State Championship 2026',
     caption: 'Celebrating the champions',
     width: 1536,
     height: 1024,
   },
   {
-    src: './competition/championship-group.png',
+    src: './competition/championship-group.webp',
     fit: 'cover',
     alt: 'Powerlifting competitors and officials together on stage at the Gujarat State Championship 2026',
     caption: 'Gujarat State Championship 2026',
@@ -88,7 +88,7 @@ export const PROBLEMS = [
 export const LIFTS = [
   {
     id: 'squat',
-    image: './lifts/squat-custom.png',
+    image: './lifts/squat-custom.webp',
     imageAlt: 'Lifter performing a deep back squat with a barbell loaded with red weight plates',
     imageCutout: true,
     imageWidth: 1254,
@@ -100,7 +100,7 @@ export const LIFTS = [
   },
   {
     id: 'bench',
-    image: './lifts/bench-custom.png',
+    image: './lifts/bench-custom.webp',
     imageAlt: 'Lifter performing a barbell bench press with red weight plates on a flat bench',
     imageCutout: true,
     imageWidth: 1254,
@@ -114,7 +114,7 @@ export const LIFTS = [
   },
   {
     id: 'deadlift',
-    image: './lifts/deadlift-custom.png',
+    image: './lifts/deadlift-custom.webp',
     imageAlt: 'Lifter performing a deadlift with a barbell loaded with red weight plates',
     imageCutout: true,
     imageWidth: 1254,
@@ -128,7 +128,7 @@ export const LIFTS = [
   },
   {
     id: 'snatch',
-    image: './lifts/snatch-custom.png',
+    image: './lifts/snatch-custom.webp',
     imageAlt: 'Lifter catching a snatch in a deep squat with a wide grip and red weight plates overhead',
     imageCutout: true,
     imageWidth: 1254,
@@ -142,7 +142,7 @@ export const LIFTS = [
   },
   {
     id: 'cj',
-    image: './lifts/cj-custom.png',
+    image: './lifts/cj-custom.webp',
     imageAlt: 'Two stages of the clean and jerk: the front-rack catch followed by a split jerk with the barbell overhead',
     imageCutout: true,
     imageWidth: 1254,
@@ -198,15 +198,15 @@ export const WORKSHOP_DATES = {
   nutrition: { short: 'Healthy Recipes', batches: ['2027-01-31', '2027-03-07'] },
 };
 
-export const COMBOS = [{ id: 'all-4', workshops: ['cupping', 'peptide', 'strength', 'nutrition'], name: 'All 4 workshops', includes: 'Cupping · Peptide · Strength · Nutrition', price: 2499, was: 4000 }];
+export const COMBOS = [];
 
 export const FAQS = [
   { q: "I'm not a competitive lifter. Is this for me?", a: "Yes. If you train with a barbell or coach people who do, you'll lift and teach better after this day." },
   { q: 'What should I bring and wear?', a: 'Training clothes, flat shoes, a water bottle and a notebook. Belts and wrist wraps are optional. Equipment is provided.' },
   { q: 'Is lunch included?', a: "There's a 1-hour lunch break. Lunch isn't included in the fee." },
   { q: 'What certificate will I get?', a: 'An FGIIT Certificate of Participation with a unique ID you can verify.' },
-  { q: 'Can I pay in parts or as a group?', a: 'Coming as 3 or more? Choose the number of seats when you book and each seat gets 10% off automatically. One payment covers everyone.' },
-  { q: 'Can I get a refund?', a: 'No. Workshop fees are non-refundable once your seat is booked.' },
+  { q: 'Can I pay in parts or as a group?', a: 'No, the ₹599 fee is a single one-time payment at booking. Coming as 3 or more? Choose the number of seats when you book and each seat gets 10% off automatically. One payment covers everyone.' },
+  { q: 'Can I get a refund?', a: "Fees are non-refundable, but if you can't attend, you can transfer your seat to a friend or move it to the next batch at no extra cost—just message us on WhatsApp before the workshop day." },
   { q: 'Where is the venue? Is there parking?', a: 'FGIIT Academy, Adajan, Surat (201-Time Square, Gaurav Path Road). The exact map and parking details are sent with your ticket.' },
   { q: 'Who do I contact for questions?', a: 'Tap the WhatsApp button anywhere on this page and our team will reply.' },
 ];

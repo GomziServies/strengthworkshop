@@ -7,7 +7,7 @@ const SITE_URL = "https://fggroup.in";
 
 const LINKS = [
   ["Contact us", `${SITE_URL}/contact`],
-  ["Secure payment", "https://details.fggroup.in/"],
+  ["Secure payment", "https://razorpay.com/"],
   ["Blog", `${SITE_URL}/fgiit/all-blogs`],
   ["Franchise", `${SITE_URL}/fitness-brand-franchise`],
   ["Careers", `${SITE_URL}/career`],
@@ -107,7 +107,7 @@ export default function SiteFooter() {
           >
             <img
               src="./fgiit-logo.png"
-              alt=""
+              alt="FGIIT Fitness Academy logo"
               width="50"
               height="50"
               loading="lazy"
@@ -202,7 +202,13 @@ export default function SiteFooter() {
           <h2>Useful links</h2>
           <nav className="fgf-links" aria-label="Useful links">
             {LINKS.map(([label, href]) => (
-              <a key={label} href={href}>
+              <a
+                key={label}
+                href={href}
+                {...(href.startsWith("http")
+                  ? { target: "_blank", rel: "noreferrer" }
+                  : {})}
+              >
                 {label}
               </a>
             ))}

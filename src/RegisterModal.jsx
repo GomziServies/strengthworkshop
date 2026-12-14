@@ -686,7 +686,7 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
               {!busy && <Icon name="arrow" />}
             </button>
             <p className="rf-fine">
-              <Icon name="shield" size={14} /> UPI, cards and net banking via Razorpay · Ticket &amp; invoice emailed instantly · Non-refundable
+              <Icon name="shield" size={14} /> UPI, cards and net banking via Razorpay · Ticket &amp; invoice emailed instantly · Free seat transfer
             </p>
           </form>
         )}

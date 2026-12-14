@@ -189,39 +189,9 @@ function useSpotlight() {
   }, []);
 }
 
-/** Counts a number up from 0 the first time it scrolls into view. */
-function CountUp({ to, ms = 1200 }) {
-  const ref = useRef(null);
-  const [n, setN] = useState(0);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setN(to);
-      return;
-    }
-    let raf = 0;
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        io.disconnect();
-        const t0 = performance.now();
-        const tick = (t) => {
-          const p = Math.min(1, (t - t0) / ms);
-          setN(Math.round(to * (1 - Math.pow(1 - p, 3))));
-          if (p < 1) raf = requestAnimationFrame(tick);
-        };
-        raf = requestAnimationFrame(tick);
-      },
-      { threshold: 0.4 }
-    );
-    io.observe(el);
-    return () => {
-      io.disconnect();
-      cancelAnimationFrame(raf);
-    };
-  }, [to, ms]);
-  return <span ref={ref}>{n}</span>;
+/** Renders the stat value immediately (never 0 on initial load or for crawlers). */
+function CountUp({ to }) {
+  return <span>{to}</span>;
 }
 
 export default function App() {
@@ -239,7 +209,7 @@ export default function App() {
   const cta = offer.noBatches ? 'New dates coming soon' : offer.soldOut ? 'Join the waitlist' : 'Reserve my spot';
 
   const board = [
-    [WORKSHOP.hours, 'Hours', 'on the platform'],
+    [WORKSHOP.hours, 'Hour day', 'theory + hands-on'],
     [LIFTS.length, 'Lifts', 'coached rep by rep'],
     [WORKSHOP.seatsTotal, 'Lifters', 'max per batch'],
     [formatDate(offer.batch.date, { day: 'numeric', month: 'short' }), 'Date', WORKSHOP.timeLabel],
@@ -448,7 +418,7 @@ export default function App() {
             {SCHEDULE.map((s, i) => (
               <div className={'log-row b-' + s.block.toLowerCase()} role="row" key={i}>
                 <span className="log-time" role="cell">
-                  {s.time}
+                  {s.time}{' '}
                   <small>{s.ap}</small>
                 </span>
                 <span className="log-title" role="cell">
@@ -519,12 +489,12 @@ export default function App() {
           <div className="certificate-copy" data-reveal>
             <span className="kicker">FGIIT certification</span>
             <h2 id="certificate-title">A closer look at <span className="soft">our Certificates.</span></h2>
-            <p>A glimpse of FGIIT certificate presentations and graduates holding their Diploma in Personal Trainer certificates.</p>
-            <p className="certificate-note">Your 1-day Weightlifting &amp; Powerlifting workshop includes an FGIIT Certificate of Participation.</p>
+            <p>A glimpse of FGIIT certificate presentations and graduates holding their Diploma in Personal Training certificates.</p>
+            <p className="certificate-note">Your 1-day Weightlifting &amp; Powerlifting workshop includes a verified FGIIT Certificate of Participation.</p>
           </div>
           <CertificateCarousel photos={[
-            { src: './certificate-graduate-1.png', alt: 'A woman holding her FGIIT Diploma in Personal Trainer certificate', caption: 'FGIIT Diploma in Personal Trainer', width: 1500, height: 1500 },
-            { src: './certificate-graduate-2.png', alt: 'A man holding his FGIIT Diploma in Personal Trainer certificate', caption: 'FGIIT Diploma in Personal Trainer', width: 1500, height: 1500 },
+            { src: './certificate-graduate-1.webp', alt: 'A woman holding her FGIIT Diploma in Personal Training certificate', caption: 'FGIIT Diploma in Personal Training', width: 1200, height: 1200 },
+            { src: './certificate-graduate-2.webp', alt: 'A man holding his FGIIT Diploma in Personal Training certificate', caption: 'FGIIT Diploma in Personal Training', width: 1200, height: 1200 },
           ]} />
         </section>
 
@@ -533,7 +503,7 @@ export default function App() {
           <div className="sec-head pricing-heading" data-reveal>
             <span className="kicker">Reserve your spot</span>
             <h2>
-              One day. One fee. <span className="soft">Everything included.</span>
+              One day. One fee. <span className="soft">No hidden costs.</span>
             </h2>
           </div>
           <div className="scoreboard" data-reveal>
@@ -567,7 +537,7 @@ export default function App() {
               ) : (
                 <>
                   <small>Batch</small>
-                  <p className="pc-note">{offer.noBatches ? 'New workshop dates will be announced soon.' : `${formatDate(offer.batch.date)} · Early bird has closed.`}</p>
+                  <p className="pc-note">{offer.noBatches ? 'New workshop dates will be announced soon.' : `${formatDate(offer.batch.date)} · ${seatLine(offer)}`}</p>
                 </>
               )}
             </div>
@@ -576,7 +546,7 @@ export default function App() {
               <button className="btn btn-block" onClick={register}>
                 {cta} <Icon name="arrow" />
               </button>
-              <p className="pc-fine">UPI, cards and net banking · Non-refundable</p>
+              <p className="pc-fine">UPI, cards and net banking · Free seat transfer to a friend or next batch</p>
             </div>
           </div>
           <div className="price-foot">

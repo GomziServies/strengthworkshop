@@ -98,21 +98,22 @@
 .fgf-socials {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 15px;
+  gap: 4px;
+  margin-top: 10px;
 }
 .fgf-social {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   color: #52643f;
-  width: 22px;
-  height: 24px;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
 }
 .fgf-social svg {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 .fgf-social:hover {
   color: var(--footer-ink);
@@ -172,12 +173,15 @@
 .fgf-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7px 16px;
+  gap: 2px 16px;
 }
 .fgf-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
   color: var(--footer-muted);
-  font-size: 12px;
-  line-height: 1.8;
+  font-size: 13px;
+  line-height: 1.5;
 }
 .fgf-links a:hover,
 .fgf-office-link:hover {
