@@ -1,7 +1,7 @@
 .certificate-carousel {
   width: 100%;
   /* Keep the certificate preview compact on desktop. */
-  max-width: 420px;
+  max-width: 340px;
   min-width: 0;
   justify-self: center;
 }

@@ -475,8 +475,9 @@ export default function App() {
               {TESTIMONIALS.map((t, i) => (
                 <figure className="quote" key={i} data-reveal style={{ '--d': i }}>
                   <blockquote>“{t.quote}”</blockquote>
-                  <figcaption>
-                    {t.name} · {t.role}
+                  <figcaption className="quote-author">
+                    {t.photo && <img className="quote-avatar" src={t.photo} alt={t.name} width="40" height="40" loading="lazy" />}
+                    <span>{t.name} · {t.role}</span>
                   </figcaption>
                 </figure>
               ))}
@@ -489,12 +490,11 @@ export default function App() {
           <div className="certificate-copy" data-reveal>
             <span className="kicker">FGIIT certification</span>
             <h2 id="certificate-title">A closer look at <span className="soft">our Certificates.</span></h2>
-            <p>A glimpse of FGIIT certificate presentations and graduates holding their Diploma in Personal Training certificates.</p>
+            <p>A glimpse of FGIIT certificate presentations and graduates holding their Powerlifting Coach Masterclass certificates.</p>
             <p className="certificate-note">Your 1-day Weightlifting &amp; Powerlifting workshop includes a verified FGIIT Certificate of Participation.</p>
           </div>
           <CertificateCarousel photos={[
-            { src: './certificate-graduate-1.webp', alt: 'A woman holding her FGIIT Diploma in Personal Training certificate', caption: 'FGIIT Diploma in Personal Training', width: 1200, height: 1200 },
-            { src: './certificate-graduate-2.webp', alt: 'A man holding his FGIIT Diploma in Personal Training certificate', caption: 'FGIIT Diploma in Personal Training', width: 1200, height: 1200 },
+            { src: './powerlifting-coach-certificate.jpg', alt: 'FGIIT POWERLIFTING COACH MASTERCLASS certificate presented to Vedant Chauhan', caption: 'FGIIT POWERLIFTING COACH MASTERCLASS', width: 700, height: 990 },
           ]} />
         </section>
 

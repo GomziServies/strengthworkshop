@@ -192,7 +192,7 @@ h3 {
 }
 .certificate-preview {
   width: 100%;
-  max-width: 420px;
+  max-width: 340px;
   margin: 0;
   padding: 12px;
   justify-self: center;
@@ -1226,6 +1226,18 @@ h3 {
   font-size: 0.85rem;
   color: var(--muted);
 }
+.quote-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.quote-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
 
 /* Price: scoreboard */
 .scoreboard {
@@ -1678,9 +1690,15 @@ h3 {
     grid-template-columns: 1fr;
   }
   .coach-photo {
-    min-height: 320px;
+    min-height: 0;
+    height: clamp(280px, 78vw, 380px);
+    background: #fff;
     border-right: 0;
     border-bottom: 2px solid var(--ink);
+  }
+  .coach-photo img {
+    object-fit: contain;
+    object-position: 50% 100% !important;
   }
   .faqs {
     grid-template-columns: 1fr;

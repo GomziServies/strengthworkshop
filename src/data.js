@@ -5,7 +5,7 @@
 
 export const SITE = {
   brand: 'FGIIT Fitness Academy',
-  whatsapp: '', // TODO: WhatsApp number with country code, digits only, e.g. '9198XXXXXXXX'
+  whatsapp: '918866842520',
   phone: '', // TODO
   address: 'FGIIT Academy, Adajan, Surat',
   mapsUrl: 'https://maps.google.com/?q=FGIIT+Academy+Adajan+Surat',
@@ -37,13 +37,13 @@ export const FOUNDER = {
   role: 'Strength & Conditioning Coach | Powerlifting & Olympic Lifting Faculty | B.Sc. Food & Nutrition, FGIIT Academy',
   photo: './coach-portrait.webp',
   photoAlt: 'Dt. Chirag Pandey wearing a light grey blazer, with arms crossed',
-  photoPos: '50% 50%', // which part of the photo stays in frame
+  photoPos: '50% 0%', // keep head uncropped when framed
   quote: '', // TODO: add coach quote on lifting mechanics
   leadTrainer: '', // TODO
   stats: [], // TODO: add verified lifting stats, e.g. [{ value: '8+ yrs', label: 'Strength coaching' }]
 };
 
-export const TESTIMONIALS = []; // TODO: add 2-3 verified attendee reviews: { quote, name, role }
+export const TESTIMONIALS = []; // TODO: add 3 verified attendee reviews: { quote, name, role, photo }
 
 // Competition photos: { src, alt, caption, width, height }.
 export const COMPETITION_PHOTOS = [
@@ -198,7 +198,9 @@ export const WORKSHOP_DATES = {
   nutrition: { short: 'Healthy Recipes', batches: ['2027-01-31', '2027-03-07'] },
 };
 
-export const COMBOS = [];
+export const COMBOS = [
+  { id: 'all-4', workshops: ['cupping', 'peptide', 'strength', 'nutrition'], name: 'All 4 workshops', includes: 'Cupping · Peptide · Strength · Nutrition', price: 2499, was: 4000 },
+];
 
 export const FAQS = [
   { q: "I'm not a competitive lifter. Is this for me?", a: "Yes. If you train with a barbell or coach people who do, you'll lift and teach better after this day." },
