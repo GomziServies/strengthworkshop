@@ -519,6 +519,17 @@ p {
   font-size: 0.9rem;
   cursor: pointer;
 }
+
+/* Keep browser autofill from tinting only the number portion of the phone field. */
+.rf-phone input:-webkit-autofill,
+.rf-phone input:-webkit-autofill:hover,
+.rf-phone input:-webkit-autofill:focus,
+.rf-phone input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px var(--card) inset;
+  box-shadow: 0 0 0 1000px var(--card) inset;
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+}
 .rf-consent input {
   width: 20px;
   height: 20px;

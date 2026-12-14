@@ -296,7 +296,7 @@ export default function App() {
               <div className="poster-bottom">
                 <div className="poster-copy" data-reveal style={{ '--d': 2 }}>
                   <p className="lead">
-                    Squat, bench, deadlift, snatch and clean &amp; jerk, coached rep by rep in one full day. Lift better yourself, and learn to teach it to every client.
+                    Master weightlifting, powerlifting &amp; strength training. Squat, bench, deadlift, snatch and clean &amp; jerk, coached rep by rep in one full day. Lift better yourself, and learn to teach it to every client.
                   </p>
                   <div className="cta-row">
                     <button className="btn btn-dark" onClick={register}>
@@ -636,6 +636,9 @@ export default function App() {
                 under the bar.
               </h2>
               <div className="final-side">
+                <p className="final-copy">
+                  Learn the right weightlifting and powerlifting techniques, understand biomechanics, and master every rep.
+                </p>
                 <div className="cta-row">
                   <button className="btn btn-dark" onClick={register}>
                     {cta} · {formatINR(offer.price)} <Icon name="arrow" />

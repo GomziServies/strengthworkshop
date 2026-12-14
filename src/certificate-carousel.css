@@ -1,7 +1,7 @@
 .certificate-carousel {
   width: 100%;
-  /* 560px photo plus the card's padding and border. */
-  max-width: 586px;
+  /* Keep the certificate preview compact on desktop. */
+  max-width: 500px;
   min-width: 0;
   justify-self: center;
 }

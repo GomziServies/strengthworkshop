@@ -81,7 +81,7 @@ export default function CertificateCarousel({ photos }) {
       >
         {photos.map((photo, i) => (
           <figure className="certificate-preview certificate-slide" key={photo.src} hidden={i !== active} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${photos.length}`}>
-            <a href={photo.src} target="_blank" rel="noreferrer" aria-label={`Open certificate photo ${i + 1} at full size`} draggable="false">
+            <a href={photo.src} aria-label={`Open certificate photo ${i + 1} at full size`} draggable="false">
               <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} style={{ objectFit: photo.fit }} loading="lazy" decoding="async" draggable="false" />
             </a>
           </figure>
