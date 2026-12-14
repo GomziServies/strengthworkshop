@@ -518,7 +518,7 @@ export default function App() {
         <section className="section wrap certificate-section" id="certificate" aria-labelledby="certificate-title">
           <div className="certificate-copy" data-reveal>
             <span className="kicker">FGIIT certification</span>
-            <h2 id="certificate-title">A closer look at <span className="soft">our certificates.</span></h2>
+            <h2 id="certificate-title">A closer look at <span className="soft">our Certificates.</span></h2>
             <p>A glimpse of FGIIT certificate presentations and graduates holding their Diploma in Personal Trainer certificates.</p>
             <p className="certificate-note">Your 1-day Weightlifting &amp; Powerlifting workshop includes an FGIIT Certificate of Participation.</p>
           </div>
