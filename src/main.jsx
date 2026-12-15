@@ -5,10 +5,13 @@ import './styles.css';
 import './popup-style.css';
 import './luxe.css';
 import './site-footer.css';
+import './cookie-consent.css';
 import App from './App.jsx';
+import CookieConsent from './CookieConsent.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <CookieConsent pixelId="1847867473146761" />
   </StrictMode>
 );

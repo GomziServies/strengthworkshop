@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://fggroup.in/workshops/strengthworkshop/sitemap.xml
+Sitemap: https://strengthcourse.fggroup.in/sitemap.xml
