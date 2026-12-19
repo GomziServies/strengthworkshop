@@ -3,7 +3,6 @@ import { SITE, WORKSHOP, FOUNDER, TESTIMONIALS, COMPETITION_PHOTOS, PROBLEMS, LI
 import { useReveal, useOffer, seatLine, formatINR, formatDate, waLink, pad, Faq, Logo, Icon, MobileBar, TopBar, bookable } from './shared.jsx';
 import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
-import CertificateCarousel from './CertificateCarousel.jsx';
 import CompetitionGallery from './CompetitionGallery.jsx';
 
 /* STRENGTH — "gym poster / scoreboard" layout: heavy uppercase type, a lime poster hero,
@@ -490,12 +489,19 @@ export default function App() {
           <div className="certificate-copy" data-reveal>
             <span className="kicker">FGIIT certification</span>
             <h2 id="certificate-title">A closer look at <span className="soft">our Certificates.</span></h2>
-            <p>A glimpse of FGIIT certificate presentations and graduates holding their Powerlifting Coach Masterclass certificates.</p>
+            <p>A closer look at a sample FGIIT Weightlifting &amp; Powerlifting Masterclass Certificate of Participation.</p>
             <p className="certificate-note">Your 1-day Weightlifting &amp; Powerlifting workshop includes a verified FGIIT Certificate of Participation.</p>
           </div>
-          <CertificateCarousel photos={[
-            { src: './powerlifting-coach-certificate.jpg', alt: 'FGIIT POWERLIFTING COACH MASTERCLASS certificate presented to Vedant Chauhan', caption: 'FGIIT POWERLIFTING COACH MASTERCLASS', width: 700, height: 990 },
-          ]} />
+          <figure className="certificate-preview" data-reveal style={{ '--d': 1 }}>
+            <img
+              src="./strength-workshop-certificate.jpg"
+              alt="Sample FGIIT Weightlifting & Powerlifting Masterclass Certificate of Participation presented to Hamza Mansuri"
+              width="3508"
+              height="2480"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
         </section>
 
         {/* PRICE: scoreboard */}
