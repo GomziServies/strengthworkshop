@@ -4,6 +4,7 @@ import { useReveal, useOffer, seatLine, formatINR, formatDate, waLink, pad, Faq,
 import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CompetitionGallery from './CompetitionGallery.jsx';
+import BookSlotPopup from './BookSlotPopup.jsx';
 
 /* STRENGTH — "gym poster / scoreboard" layout: heavy uppercase type, a lime poster hero,
    a moving ticker of the lifts, big numbers everywhere, a staircase for the load ladder,
@@ -634,6 +635,14 @@ export default function App() {
 
       <MobileBar offer={offer} onRegister={register} />
       <RegisterModal open={open} onClose={close} offer={offer} initialPackage={pkg} />
+      <BookSlotPopup
+        offer={offer}
+        onBook={register}
+        paused={open}
+        image="./poster.jpeg"
+        imageAlt="Powerlifter setting up for a heavy barbell deadlift"
+        imagePosition="55% 22%"
+      />
     </>
   );
 }

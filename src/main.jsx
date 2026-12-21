@@ -6,6 +6,7 @@ import './popup-style.css';
 import './luxe.css';
 import './site-footer.css';
 import './cookie-consent.css';
+import './book-slot-popup.css';
 import App from './App.jsx';
 import CookieConsent from './CookieConsent.jsx';
 
