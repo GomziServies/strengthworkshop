@@ -229,7 +229,7 @@
 .bsp-meta {
   display: grid;
   gap: 10px;
-  margin: 18px 0 0;
+  margin: 18px 0;
   padding: 14px 15px;
   list-style: none;
   border: 1px solid var(--line, #e4e9d8);
@@ -257,54 +257,6 @@
   border: 1px solid var(--line, #e4e9d8);
   color: var(--accent-deep, #4c6a07);
   flex: none;
-}
-
-.bsp-price-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 18px 0 16px;
-}
-
-.bsp-price {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.bsp-price b {
-  font-family: var(--font-display, system-ui, sans-serif);
-  font-size: 1.85rem;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.03em;
-  color: var(--ink, #1b2113);
-}
-
-.bsp-price s {
-  color: var(--muted, #5e6653);
-  font-size: 0.94rem;
-  font-weight: 500;
-}
-
-.bsp-price small {
-  color: var(--muted, #5e6653);
-  font-size: 0.78rem;
-  font-weight: 600;
-}
-
-.bsp-save {
-  padding: 5px 11px;
-  border: 1px solid #d5e4a8;
-  border-radius: 999px;
-  background: var(--accent-soft, #eef6d6);
-  color: var(--accent-deep, #4c6a07);
-  font-size: 0.74rem;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
 }
 
 .bsp-cta {
@@ -485,7 +437,7 @@
 
   .bsp-meta {
     gap: 7px;
-    margin-top: 12px;
+    margin: 12px 0;
     padding: 10px 12px;
   }
 
@@ -496,14 +448,6 @@
 
   .bsp-meta li {
     font-size: 0.82rem;
-  }
-
-  .bsp-price-row {
-    margin: 12px 0;
-  }
-
-  .bsp-price b {
-    font-size: 1.65rem;
   }
 
   .bsp-cta {

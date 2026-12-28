@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { SITE, WORKSHOP } from './data.js';
-import { formatDate, formatINR, Icon, Logo, seatLine } from './shared.jsx';
+import { formatDate, Icon, Logo, seatLine } from './shared.jsx';
 
 const SHOW_DELAY_MS = 7000;
 
@@ -174,17 +174,6 @@ export default function BookSlotPopup({
               <span>{seatLine(offer)}</span>
             </li>
           </ul>
-
-          <div className="bsp-price-row">
-            <div className="bsp-price">
-              <b>{formatINR(offer.price)}</b>
-              {hasEarlyBird && <s>{formatINR(offer.full)}</s>}
-              <small>per seat</small>
-            </div>
-            {hasEarlyBird && (
-              <span className="bsp-save">Save {formatINR(offer.save)}</span>
-            )}
-          </div>
 
           <button
             type="button"

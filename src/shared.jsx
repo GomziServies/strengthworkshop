@@ -68,17 +68,44 @@ export function useOffer() {
   const refreshAvailability = useCallback(() => setReload((value) => value + 1), []);
   useEffect(() => {
     const controller = new AbortController();
+    let timedOut = false;
+    const timeout = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, 10000);
     setAvailabilityLoading(true);
     const api = import.meta.env.VITE_BOOKING_API || (import.meta.env.DEV ? '/public/v1/fgiit-workshop' : SITE.api);
     fetch(api + '/availability', { cache: 'no-store', signal: controller.signal })
       .then(async (response) => {
-        const json = await response.json();
-        if (!response.ok || !Array.isArray(json.data?.workshops?.[WORKSHOP.slug]?.batches)) throw new Error('Could not load the latest workshop dates.');
+        if (!response.ok) {
+          const statusLabel = [response.status, response.statusText].filter(Boolean).join(' ');
+          throw new Error(`Server error (HTTP ${statusLabel}).`);
+        }
+        let json;
+        try {
+          json = await response.json();
+        } catch {
+          throw new Error('Invalid response received from server.');
+        }
+        if (!Array.isArray(json.data?.workshops?.[WORKSHOP.slug]?.batches)) {
+          throw new Error('Unexpected server response: workshop schedule is unavailable.');
+        }
         if (!controller.signal.aborted) { setAvailability(json.data); setAvailabilityError(''); }
       })
-      .catch((error) => { if (!controller.signal.aborted) setAvailabilityError(error.message); })
-      .finally(() => { if (!controller.signal.aborted) setAvailabilityLoading(false); });
-    return () => controller.abort();
+      .catch((error) => {
+        if (!controller.signal.aborted || timedOut) {
+          const isNetworkError = timedOut || error?.name === 'TypeError' || /failed to fetch|network|load failed/i.test(error?.message || '');
+          setAvailabilityError(isNetworkError ? '503 Service Unavailable' : (error?.message || '503 Service Unavailable'));
+        }
+      })
+      .finally(() => {
+        clearTimeout(timeout);
+        if (!controller.signal.aborted || timedOut) setAvailabilityLoading(false);
+      });
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
   }, [reload]);
   useEffect(() => {
     const timer = setInterval(refreshAvailability, 60000);
@@ -208,7 +235,7 @@ export function MobileBar({ offer, onRegister }) {
     <div className="mbar" role="region" aria-label="Quick register">
       <button className="mbar-cta" onClick={onRegister}>
         <span>{offer.noBatches ? 'New dates coming soon' : offer.soldOut ? 'Join waitlist' : 'Register now'}</span>
-        <strong>{formatINR(offer.price)}</strong>
+        {!offer.noBatches && <strong>{formatINR(offer.price)}</strong>}
       </button>
       <a className="mbar-wa" href={waLink()} target="_blank" rel="noreferrer" aria-label="Ask on WhatsApp">
         <Icon name="whatsapp" size={24} />

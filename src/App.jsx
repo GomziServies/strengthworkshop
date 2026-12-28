@@ -5,6 +5,7 @@ import RegisterModal from './RegisterModal.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import CompetitionGallery from './CompetitionGallery.jsx';
 import BookSlotPopup from './BookSlotPopup.jsx';
+import MaintenanceWindow from './MaintenanceWindow.jsx';
 
 /* STRENGTH — "gym poster / scoreboard" layout: heavy uppercase type, a lime poster hero,
    a moving ticker of the lifts, big numbers everywhere, a staircase for the load ladder,
@@ -237,8 +238,7 @@ export default function App() {
             <a href="#faq">FAQ</a>
           </nav>
           <button className="btn btn-sm" onClick={register}>
-            Reserve · {formatINR(offer.price)}{' '}
-            {offer.early && <s className="nav-cut">{formatINR(offer.full)}</s>}
+            {offer.noBatches ? 'Check dates' : <>Reserve · {formatINR(offer.price)}{' '}{offer.early && <s className="nav-cut">{formatINR(offer.full)}</s>}</>}
           </button>
         </div>
       </header>
@@ -270,7 +270,7 @@ export default function App() {
                   </p>
                   <div className="cta-row">
                     <button className="btn btn-dark" onClick={register}>
-                      {cta} · {formatINR(offer.price)} <Icon name="arrow" />
+                      {cta}{offer.noBatches ? '' : ` · ${formatINR(offer.price)}`} <Icon name="arrow" />
                     </button>
                     <a className="btn btn-whatsapp" href={waLink()} target="_blank" rel="noreferrer">
                       <Icon name="whatsapp" size={24} /> WhatsApp us
@@ -618,7 +618,7 @@ export default function App() {
                 </p>
                 <div className="cta-row">
                   <button className="btn btn-dark" onClick={register}>
-                    {cta} · {formatINR(offer.price)} <Icon name="arrow" />
+                    {cta}{offer.noBatches ? '' : ` · ${formatINR(offer.price)}`} <Icon name="arrow" />
                   </button>
                   <a className="btn btn-whatsapp" href={waLink()} target="_blank" rel="noreferrer">
                     <Icon name="whatsapp" size={24} /> WhatsApp us
@@ -638,10 +638,15 @@ export default function App() {
       <BookSlotPopup
         offer={offer}
         onBook={register}
-        paused={open}
+        paused={open || Boolean(offer.availabilityError)}
         image="./poster.jpeg"
         imageAlt="Powerlifter setting up for a heavy barbell deadlift"
         imagePosition="55% 22%"
+      />
+      <MaintenanceWindow
+        error={offer.availabilityError}
+        onRetry={offer.refreshAvailability}
+        retrying={offer.availabilityLoading}
       />
     </>
   );

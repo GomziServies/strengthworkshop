@@ -227,6 +227,7 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
   const [notice, setNotice] = useState(null); // { tone: 'error' | 'info', text }
   const [booking, setBooking] = useState(null);
   const live = offer.availability;
+  const apiConnected = Boolean(live && !offer.availabilityError);
   const firstField = useRef(null);
   const dialog = useRef(null);
   const busy = status === 'creating' || status === 'paying' || status === 'verifying';
@@ -449,8 +450,8 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
   const aria = (k) => ({ 'aria-invalid': errors[k] ? 'true' : 'false', 'aria-describedby': errors[k] ? `err-${k}` : undefined });
 
   const packages = [
-    { id: 'single', name: WORKSHOP.short, note: '1-day workshop', price: quote('single', form.batch, 1, now).unit, was: isEarly(form.batch, now) ? WORKSHOP.price : null },
-    ...COMBOS.map((c) => ({ id: c.id, name: c.name, note: c.includes, price: c.price, was: c.was })),
+    { id: 'single', name: WORKSHOP.short, note: '1-day workshop' },
+    ...COMBOS.map((c) => ({ id: c.id, name: c.name, note: c.includes })),
   ];
   const pickDate = (slug) => (e) => {
     update(slug === WORKSHOP.slug ? { batch: e.target.value } : { dates: { ...form.dates, [slug]: e.target.value } });
@@ -487,7 +488,7 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
       </div>
     );
   };
-  const payLabel = status === 'creating' ? 'Starting secure payment…' : status === 'paying' ? 'Complete payment in the Razorpay window…' : status === 'verifying' ? 'Confirming your booking…' : `Pay ${formatINR(price.total)} securely`;
+  const payLabel = status === 'creating' ? 'Starting secure payment…' : status === 'paying' ? 'Complete payment in the Razorpay window…' : status === 'verifying' ? 'Confirming your booking…' : !apiConnected ? (offer.availabilityLoading ? 'Loading price…' : 'Booking unavailable') : `Pay ${formatINR(price.total)} securely`;
 
   return (
     <div className="rf-overlay" onMouseDown={(e) => e.target === e.currentTarget && close()}>
@@ -563,11 +564,6 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
                     <input type="radio" name="pkg" value={p.id} checked={form.pkg === p.id} onChange={() => update({ pkg: p.id })} />
                     <span className="rf-pkg-name">{p.name}</span>
                     <span className="rf-pkg-note">{p.note}</span>
-                    <span className="rf-pkg-price">
-                      <b>{formatINR(p.price)}</b>
-                      {p.was && <s>{formatINR(p.was)}</s>}
-                      <small>/seat</small>
-                    </span>
                   </label>
                 ))}
               </div>
@@ -652,24 +648,26 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
               </fieldset>
             )}
 
-            <div className="rf-sum" aria-live="polite">
-              <div className="rf-sum-row">
-                <span>
-                  {combo ? combo.name : WORKSHOP.short} × {form.seats} seat{form.seats > 1 ? 's' : ''}
-                </span>
-                <span>{formatINR(price.gross)}</span>
-              </div>
-              {price.lines.map((l) => (
-                <div className="rf-sum-row save" key={l.label}>
-                  <span>{l.label}</span>
-                  <span>−{formatINR(-l.value)}</span>
+            {apiConnected && (
+              <div className="rf-sum" aria-live="polite">
+                <div className="rf-sum-row">
+                  <span>
+                    {combo ? combo.name : WORKSHOP.short} × {form.seats} seat{form.seats > 1 ? 's' : ''}
+                  </span>
+                  <span>{formatINR(price.gross)}</span>
                 </div>
-              ))}
-              <div className="rf-sum-row total">
-                <span>Total</span>
-                <b>{formatINR(price.total)}</b>
+                {price.lines.map((l) => (
+                  <div className="rf-sum-row save" key={l.label}>
+                    <span>{l.label}</span>
+                    <span>−{formatINR(-l.value)}</span>
+                  </div>
+                ))}
+                <div className="rf-sum-row total">
+                  <span>Total</span>
+                  <b>{formatINR(price.total)}</b>
+                </div>
               </div>
-            </div>
+            )}
 
             {notice && (
               <p className={'rf-alert ' + notice.tone} role={notice.tone === 'error' ? 'alert' : 'status'}>
