@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { SITE, WORKSHOP } from './data.js';
 import { formatDate, formatINR, Icon, Logo, seatLine } from './shared.jsx';
 
-const SHOW_DELAY_MS = 2500;
+const SHOW_DELAY_MS = 7000;
 
 export default function BookSlotPopup({
   offer,
