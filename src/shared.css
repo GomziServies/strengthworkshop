@@ -889,6 +889,30 @@ p {
   color: var(--muted);
   line-height: 1.3;
 }
+.rf-pkg-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 8px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+.rf-pkg-price strong {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.rf-pkg-price s {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+.rf-pkg-unit {
+  font-size: 0.74rem;
+  color: var(--muted);
+}
 .rf-stepper {
   display: flex;
   align-items: center;

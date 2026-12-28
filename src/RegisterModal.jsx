@@ -449,9 +449,24 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
   };
   const aria = (k) => ({ 'aria-invalid': errors[k] ? 'true' : 'false', 'aria-describedby': errors[k] ? `err-${k}` : undefined });
 
+  const effectiveBatch = form.batch || offer.batch?.id || '';
   const packages = [
-    { id: 'single', name: WORKSHOP.short, note: '1-day workshop' },
-    ...COMBOS.map((c) => ({ id: c.id, name: c.name, note: c.includes })),
+    {
+      id: 'single',
+      name: WORKSHOP.short,
+      note: '1-day workshop',
+      was: WORKSHOP.price,
+      loadingPrice: WORKSHOP.earlyBirdOff > 0 && !effectiveBatch && offer.availabilityLoading,
+      ...quote('single', effectiveBatch, form.seats, now),
+    },
+    ...COMBOS.map((c) => ({
+      id: c.id,
+      name: c.name,
+      note: c.includes,
+      was: c.was,
+      loadingPrice: false,
+      ...quote(c.id, effectiveBatch, form.seats, now),
+    })),
   ];
   const pickDate = (slug) => (e) => {
     update(slug === WORKSHOP.slug ? { batch: e.target.value } : { dates: { ...form.dates, [slug]: e.target.value } });
@@ -564,6 +579,17 @@ export default function RegisterModal({ open, onClose, offer, initialPackage = '
                     <input type="radio" name="pkg" value={p.id} checked={form.pkg === p.id} onChange={() => update({ pkg: p.id })} />
                     <span className="rf-pkg-name">{p.name}</span>
                     <span className="rf-pkg-note">{p.note}</span>
+                    <span className="rf-pkg-price">
+                      {p.loadingPrice ? (
+                        <span className="rf-pkg-unit">Loading price…</span>
+                      ) : (
+                        <>
+                          <strong>{formatINR(p.unit)}</strong>
+                          {p.was > p.unit && <s>{formatINR(p.was)}</s>}
+                          <span className="rf-pkg-unit">/ seat</span>
+                        </>
+                      )}
+                    </span>
                   </label>
                 ))}
               </div>
