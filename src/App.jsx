@@ -257,7 +257,7 @@ export default function App() {
                 <span className="tag">
                   <i aria-hidden="true" /> Weightlifting &amp; Powerlifting Masterclass
                 </span>
-                <span className="tag tag-plain">{formatDate(offer.batch.date)} · Adajan, Surat</span>
+                <span className="tag tag-plain">{formatDate(offer.batch.date)} · Live Online</span>
               </div>
               <h1 data-reveal style={{ '--d': 1 }}>
                 <span>Don&apos;t just lift.</span>

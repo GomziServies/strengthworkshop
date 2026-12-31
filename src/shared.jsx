@@ -122,7 +122,7 @@ export const seatLine = (o) =>
     : o.soldOut
     ? 'This batch is full. Join the waitlist.'
     : o.seatsTaken > 0
-      ? `Only ${o.seatsLeft} of ${WORKSHOP.seatsTotal} seats left`
+      ? `Only ${o.seatsLeft} ${o.seatsLeft === 1 ? 'seat' : 'seats'} left`
       : `Only ${WORKSHOP.seatsTotal} seats per batch`;
 
 export const pad = (n) => String(n).padStart(2, '0');
